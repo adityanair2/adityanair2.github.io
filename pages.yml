@@ -1,0 +1,58 @@
+media:
+  input: images
+  output: images
+content:
+  - name: site
+    label: My portfolio
+    type: file
+    path: content.json
+    fields:
+      - { name: name, type: string }
+      - { name: line, type: text }
+      - { name: email, type: string }
+      - { name: github, type: string }
+      - { name: about, type: text }
+      - { name: education, type: text }
+      - name: skills
+        type: object
+        list: true
+        fields:
+          - { name: area, type: string }
+          - { name: details, type: string }
+      - name: racing
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: text, type: text }
+      - name: projects
+        type: object
+        list: true
+        fields:
+          - { name: title, type: string }
+          - { name: area, type: string }
+          - { name: date, type: string }
+          - { name: status, type: select, options: { values: [In progress, Complete] } }
+          - { name: tools, type: string, list: true }
+          - { name: image, type: image }
+          - { name: summary, type: text }
+          - { name: objective, type: text }
+          - { name: theory, type: text }
+          - { name: equation, type: string }
+          - { name: steps, type: string, list: true }
+          - { name: results_label, type: string }
+          - name: results
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: value, type: number }
+          - { name: errors, type: text }
+          - { name: conclusion, type: text }
+          - { name: next, type: text }
+          - name: log
+            type: object
+            list: true
+            fields:
+              - { name: date, type: string }
+              - { name: entry, type: text }

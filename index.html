@@ -37,62 +37,43 @@ button,input{font-size:.9rem;padding:.5rem 1rem;border:1px solid var(--line);bac
 .log{border-left:1px solid var(--line);padding-left:1.2rem}figure{margin:1rem 0}figure img,figure svg{max-width:100%}
 footer{border-top:1px solid var(--line);padding-top:2rem;margin-top:5rem}
 @media(max-width:760px){.hero,.card,.rows section,.cols{display:block}.hero{padding:3rem 0}.feature{margin-top:2.5rem}.toc{display:none}.bar input{margin-left:0;width:100%}th{width:7rem}}
+p,li{white-space:pre-line}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <script>
-// ===== EDIT YOUR DETAILS =====
-const me={name:"Aditya Nair",line:"Engineering student who designs, builds, tests and documents. I record what worked, what failed and why.",email:"you@example.com",github:"https://github.com/adityanair2",
-skills:[["Design","CAD, drafting (replace with yours)"],["Programming","Python, C++"],["Lab","Soldering, oscilloscope, 3D printing"]],
-education:"Your degree and branch, Your College, expected 20XX"};
-
-// ===== ABOUT ME AND RACING TEAM =====
-const about="Write 3 or 4 lines about yourself: what you study, what you enjoy building and what you are looking for.";
-const racing={"Team":"Team name and competition","My role":"Your subsystem and position","What I worked on":"Parts you designed, built or tested, with results","What I learned":"One problem you solved and how"};
-
-// ===== PROJECTS: copy a whole { } block, newest first. Photos: image:"motor.jpg" (upload beside this file) =====
-const projects=[
-{id:"motor-control",title:"DC motor speed control",area:"Electronics",date:"Dec 2026",status:"In progress",tools:["Arduino","Encoder","L298N"],
-summary:"Closed-loop PI control to hold speed under changing load.",
-objective:"Hold speed within ±5% of a 120 rpm target under load.",
-theory:"A PI controller corrects both the present error and its accumulated history.",equation:"u(t) = Kp e(t) + Ki ∫ e(t) dt",
-steps:["Verify encoder pulse counts by hand.","Record open-loop speed at fixed PWM values.","Add P control, then I control.","Apply a load and run 5 trials."],
-chart:{label:"Mean speed (rpm), target 120",data:[["Open loop",82],["P only",104],["PI",118]]},
-errors:"Encoder resolution limits accuracy at low speed.",conclusion:"The integral term removed most of the steady-state offset.",next:"Reduce overshoot and test other targets.",
-log:[["20 Dec","Added integral term; offset mostly gone."],["14 Dec","Double counts from encoder; fixed interrupt setting."]]},
-{id:"beam-deflection",title:"Cantilever beam deflection",area:"Mechanics",date:"Oct 2026",status:"Complete",tools:["Dial gauge","Python"],
-summary:"Measured tip deflection and compared it with beam theory.",
-objective:"Test how closely theory predicts deflection of an aluminium strip.",
-theory:"For a point load at the free end, deflection grows linearly with load.",equation:"δ = P L³ / (3 E I)",
-steps:["Clamp the strip and measure its dimensions.","Load in equal increments.","Record deflection while loading and unloading."],
-chart:{label:"Tip deflection (mm)",data:[["1 N",1.1],["2 N",2.3],["3 N",3.4]]},
-errors:"Clamp compliance and thickness measurement; thickness is cubed in I.",conclusion:"Response was close to linear.",next:"Repeat with steel and add uncertainty bars.",
-log:[["18 Oct","Repeated readings after tightening the clamp."]]}
-];
+// All text now lives in content.json. Edit it with Pages CMS, not here.
+let me,projects,about,racing;
+const esc=v=>typeof v=="string"?v.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"):Array.isArray(v)?v.map(esc):v&&typeof v=="object"?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,esc(x)])):v;
+function load(d){d=esc(d);me={...d,skills:(d.skills||[]).map(x=>[x.area||"",x.details||""])};about=d.about||"";racing=Object.fromEntries((d.racing||[]).map(x=>[x.title||"",x.text||""]));
+const used=new Set();projects=(d.projects||[]).map((p,i)=>{let id=(p.title||"project").toLowerCase().replace(/[^a-z0-9]+/g,"-");if(used.has(id))id+="-"+i;used.add(id);
+return{...p,id,title:p.title||"Untitled",area:p.area||"Other",status:p.status||"In progress",date:p.date||"",summary:p.summary||"",tools:(p.tools||[]).filter(Boolean),steps:(p.steps||[]).filter(Boolean),
+chart:{label:p.results_label||"Results",data:(p.results||[]).map(r=>[r.label||"",Number(r.value)||0])},log:(p.log||[]).map(l=>[l.date||"",l.entry||""])}})}
 
 const app=document.getElementById("app");let area="All",q="";
 const art=p=>p.image?`<img src="${p.image}" alt="${p.title}">`:chart(p.chart,true);
-function chart(c,small){const m=Math.max(...c.data.map(d=>d[1])),w=360/c.data.length;
-return `<svg viewBox="0 0 360 180" role="img" aria-label="${c.label}" fill="currentColor"><path d="M0 150H360" stroke="currentColor"/>${c.data.map((d,i)=>{const h=d[1]/m*120;return `<rect x="${i*w+w*.2}" y="${150-h}" width="${w*.6}" height="${h}" style="fill:var(--blue)"/>${small?"":`<text x="${i*w+w/2}" y="${142-h}" text-anchor="middle" font-size="12">${d[1]}</text><text x="${i*w+w/2}" y="168" text-anchor="middle" font-size="12">${d[0]}</text>`}`}).join("")}</svg>`}
+function chart(c,small){if(!c.data.length)return "<span></span>";const m=(Math.max(...c.data.map(d=>d[1]))||1),w=360/c.data.length;
+return `<svg viewBox="0 0 360 180" role="img" aria-label="${c.label}" fill="currentColor"><path d="M0 150H360" stroke="currentColor"/>${c.data.map((d,i)=>{const h=Math.max(0,d[1])/m*120;return `<rect x="${i*w+w*.2}" y="${150-h}" width="${w*.6}" height="${h}" style="fill:var(--blue)"/>${small?"":`<text x="${i*w+w/2}" y="${142-h}" text-anchor="middle" font-size="12">${d[1]}</text><text x="${i*w+w/2}" y="168" text-anchor="middle" font-size="12">${d[0]}</text>`}`}).join("")}</svg>`}
 function cards(){const list=projects.filter(p=>(area=="All"||p.area==area)&&JSON.stringify(p).toLowerCase().includes(q));
 document.getElementById("grid").innerHTML=list.map(p=>`<a class="card" href="#${p.id}">${art(p)}<div><h3>${p.title}</h3><div class="meta ui">${p.area}, ${p.date}, ${p.status.toLowerCase()}</div><p>${p.summary}</p>${p.tools.map(t=>`<span class="tag ui">${t}</span>`).join("")}</div></a>`).join("")||"<p>No projects match. Clear the search or choose All.</p>"}
 const topbar=tab=>`<header class="top"><div><b><a href="#about">${me.name}</a></b><nav class="tabs">${tabs.map(t=>`<a href="#${t[0]}" style="--t:var(${t[2]})" ${t[0]==tab?'aria-current="page"':""}>${t[1]}</a>`).join("")}</nav></div></header>`;
 function home(){const h=location.hash.slice(1),tab=["projects","racing"].includes(h)?h:"about",f=projects[0];app.style.setProperty("--blue",`var(${tabs.find(t=>t[0]==tab)[2]})`);
-app.innerHTML=`${topbar(tab)}<main class="wrap">${tab=="about"?`<div class="hero"><div><h1>${me.name}</h1><p>${me.line}</p><a class="btn main" href="#projects">View projects</a><a class="btn" href="${me.github}">GitHub</a></div><a class="feature" href="#${f.id}"><div class="meta ui">Latest project (example)</div><h3>${f.title}</h3>${art(f)}<div class="meta">${f.chart.label}</div></a></div>`:""}${body[tab]()}<footer class="ui"><h3>Get in touch</h3><a href="mailto:${me.email}">${me.email}</a></footer></main>`;
+app.innerHTML=`${topbar(tab)}<main class="wrap">${tab=="about"?`<div class="hero"><div><h1>${me.name}</h1><p>${me.line}</p><a class="btn main" href="#projects">View projects</a><a class="btn" href="${me.github}">GitHub</a></div>${f?`<a class="feature" href="#${f.id}"><div class="meta ui">Latest project</div><h3>${f.title}</h3>${art(f)}<div class="meta">${f.summary}</div></a>`:""}</div>`:""}${body[tab]()}<footer class="ui"><h3>Get in touch</h3><a href="mailto:${me.email}">${me.email}</a></footer></main>`;
 if(tab!="projects")return;cards();
 app.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{area=b.dataset.a;app.querySelectorAll("[data-a]").forEach(x=>x.setAttribute("aria-pressed",x==b));cards()});
 app.querySelector("input").oninput=e=>{q=e.target.value.toLowerCase();cards()}}
 const tabs=[["about","About me","--c1"],["projects","Projects","--c2"],["racing","Racing team","--c3"]];
 const body={
 about:()=>`<h2>About me</h2><p>${about}</p><h2>Skills</h2><div class="scroll"><table>${me.skills.map(s=>`<tr><th>${s[0]}</th><td>${s[1]}</td></tr>`).join("")}</table></div><h2>Education</h2><p>${me.education}</p>`,
-projects:()=>`<h2>Projects</h2><p class="meta">These are examples with made-up data.</p><div class="bar">${["All",...new Set(projects.map(p=>p.area))].map(a=>`<button data-a="${a}" aria-pressed="${a==area}">${a}</button>`).join("")}<input type="search" aria-label="Search projects" placeholder="Search projects or tools" value="${q}"></div><div class="grid" id="grid"></div>`,
+projects:()=>`<h2>Projects</h2><div class="bar">${["All",...new Set(projects.map(p=>p.area))].map(a=>`<button data-a="${a}" aria-pressed="${a==area}">${a}</button>`).join("")}<input type="search" aria-label="Search projects" placeholder="Search projects or tools" value="${q}"></div><div class="grid" id="grid"></div>`,
 racing:()=>`<h2>Racing team</h2><div class="rows">${Object.entries(racing).map(x=>`<section><h3>${x[0]}</h3><p>${x[1]}</p></section>`).join("")}</div>`};
-function page(p){const s=[["Objective",`<p>${p.objective}</p>`],["Theory",`<p>${p.theory}</p><div class="eq">${p.equation}</div>`],["Procedure",`<ol>${p.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`],["Results",`<figure>${chart(p.chart)}<figcaption class="meta">${p.chart.label}. Example data.</figcaption></figure>`],["Sources of error",`<p>${p.errors}</p>`],["Conclusion",`<p>${p.conclusion}</p><p><b>Next:</b> ${p.next}</p>`],["Work log",`<div class="log">${p.log.map(l=>`<p><b class="ui">${l[0]}</b><br>${l[1]}</p>`).join("")}</div>`]];
+function page(p){const s=[["Objective",`<p>${p.objective}</p>`],["Theory",`<p>${p.theory||""}</p>${p.equation?`<div class="eq">${p.equation}</div>`:""}`],["Procedure",`<ol>${p.steps.map(x=>`<li>${x}</li>`).join("")}</ol>`],["Results",`<figure>${chart(p.chart)}<figcaption class="meta">${p.chart.label}</figcaption></figure>`],["Sources of error",`<p>${p.errors}</p>`],["Conclusion",`<p>${p.conclusion||""}</p>${p.next?`<p><b>Next:</b> ${p.next}</p>`:""}`],["Work log",`<div class="log">${p.log.map(l=>`<p><b class="ui">${l[0]}</b><br>${l[1]}</p>`).join("")}</div>`]];
+const has=[p.objective,p.theory||p.equation,p.steps.length,p.chart.data.length,p.errors,p.conclusion||p.next,p.log.length];s.splice(0,s.length,...s.filter((x,i)=>has[i]));
 app.innerHTML=`${topbar("projects")}<main class="wrap"><nav><p><a href="#projects">All projects</a></p></nav><h1>${p.title}</h1><p class="meta ui">${p.area}, ${p.date}, ${p.status.toLowerCase()}. Tools: ${p.tools.join(", ")}</p>${p.image?`<figure>${art(p)}</figure>`:""}<div class="cols"><nav class="toc">${s.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join("")}</nav><article>${s.map((x,i)=>`<section id="s${i}"><h2>${x[0]}</h2>${x[1]}</section>`).join("")}</article></div></main>`;
 app.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>document.getElementById("s"+b.dataset.i).scrollIntoView({block:"start"}))}
 function show(){const p=projects.find(x=>"#"+x.id==location.hash);app.style.setProperty("--blue","var(--c2)");p?page(p):home();scrollTo(0,0)}
-addEventListener("hashchange",show);show();
+fetch("content.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{load(d);addEventListener("hashchange",show);show()}).catch(e=>{app.innerHTML="<p style=padding:2rem>Could not load content.json.</p>";console.error(e)});
 </script>
 </body>
 </html>

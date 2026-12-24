@@ -1,0 +1,134 @@
+{
+  "name": "Aditya Nair",
+  "line": "Engineering student who designs, builds, tests and documents. I record what worked, what failed and why.",
+  "email": "you@example.com",
+  "github": "https://github.com/adityanair2",
+  "about": "Write 3 or 4 lines about yourself: what you study, what you enjoy building and what you are looking for.",
+  "education": "Your degree and branch, Your College, expected 20XX",
+  "skills": [
+    {
+      "area": "Design",
+      "details": "CAD, drafting (replace with yours)"
+    },
+    {
+      "area": "Programming",
+      "details": "Python, C++"
+    },
+    {
+      "area": "Lab",
+      "details": "Soldering, oscilloscope, 3D printing"
+    }
+  ],
+  "racing": [
+    {
+      "title": "Team",
+      "text": "Team name and competition"
+    },
+    {
+      "title": "My role",
+      "text": "Your subsystem and position"
+    },
+    {
+      "title": "What I worked on",
+      "text": "Parts you designed, built or tested, with results"
+    },
+    {
+      "title": "What I learned",
+      "text": "One problem you solved and how"
+    }
+  ],
+  "projects": [
+    {
+      "title": "DC motor speed control",
+      "area": "Electronics",
+      "date": "Dec 2026",
+      "status": "In progress",
+      "tools": [
+        "Arduino",
+        "Encoder",
+        "L298N"
+      ],
+      "summary": "Closed-loop PI control to hold speed under changing load.",
+      "objective": "Hold speed within ±5% of a 120 rpm target under load.",
+      "theory": "A PI controller corrects both the present error and its accumulated history.",
+      "equation": "u(t) = Kp e(t) + Ki ∫ e(t) dt",
+      "steps": [
+        "Verify encoder pulse counts by hand.",
+        "Record open-loop speed at fixed PWM values.",
+        "Add P control, then I control.",
+        "Apply a load and run 5 trials."
+      ],
+      "errors": "Encoder resolution limits accuracy at low speed.",
+      "conclusion": "The integral term removed most of the steady-state offset.",
+      "next": "Reduce overshoot and test other targets.",
+      "results_label": "Mean speed (rpm), target 120",
+      "results": [
+        {
+          "label": "Open loop",
+          "value": 82
+        },
+        {
+          "label": "P only",
+          "value": 104
+        },
+        {
+          "label": "PI",
+          "value": 118
+        }
+      ],
+      "log": [
+        {
+          "date": "20 Dec",
+          "entry": "Added integral term; offset mostly gone."
+        },
+        {
+          "date": "14 Dec",
+          "entry": "Double counts from encoder; fixed interrupt setting."
+        }
+      ]
+    },
+    {
+      "title": "Cantilever beam deflection",
+      "area": "Mechanics",
+      "date": "Oct 2026",
+      "status": "Complete",
+      "tools": [
+        "Dial gauge",
+        "Python"
+      ],
+      "summary": "Measured tip deflection and compared it with beam theory.",
+      "objective": "Test how closely theory predicts deflection of an aluminium strip.",
+      "theory": "For a point load at the free end, deflection grows linearly with load.",
+      "equation": "δ = P L³ / (3 E I)",
+      "steps": [
+        "Clamp the strip and measure its dimensions.",
+        "Load in equal increments.",
+        "Record deflection while loading and unloading."
+      ],
+      "errors": "Clamp compliance and thickness measurement; thickness is cubed in I.",
+      "conclusion": "Response was close to linear.",
+      "next": "Repeat with steel and add uncertainty bars.",
+      "results_label": "Tip deflection (mm)",
+      "results": [
+        {
+          "label": "1 N",
+          "value": 1.1
+        },
+        {
+          "label": "2 N",
+          "value": 2.3
+        },
+        {
+          "label": "3 N",
+          "value": 3.4
+        }
+      ],
+      "log": [
+        {
+          "date": "18 Oct",
+          "entry": "Repeated readings after tightening the clamp."
+        }
+      ]
+    }
+  ]
+}
