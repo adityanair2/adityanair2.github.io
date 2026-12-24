@@ -1,22 +1,26 @@
 {
   "name": "Aditya Nair",
-  "line": "Engineering student who designs, builds, tests and documents. I record what worked, what failed and why.",
-  "email": "you@example.com",
+  "line": "3rd year Aerospace Engineering Student from IIT Bombay, passionate about aerodynamics, CFD and structures",
+  "email": "aditya2006.nair@gmail.com",
   "github": "https://github.com/adityanair2",
   "about": "Write 3 or 4 lines about yourself: what you study, what you enjoy building and what you are looking for.",
-  "education": "Your degree and branch, Your College, expected 20XX",
+  "education": "B.Tech. Aerospace Engineering, IIT Bombay (expected to graduate in 2028)",
   "skills": [
     {
-      "area": "Design",
-      "details": "CAD, drafting (replace with yours)"
+      "area": "CAD",
+      "details": "SolidWorks, Fusion, Ansys Discovery"
+    },
+    {
+      "area": "CFD",
+      "details": "Ansys Fluent, StarCCM+, SimScale"
     },
     {
       "area": "Programming",
       "details": "Python, C++"
     },
     {
-      "area": "Lab",
-      "details": "Soldering, oscilloscope, 3D printing"
+      "area": "Simulation and Modelling",
+      "details": "MATLAB, Simulink, Ansys Workbench (Static structural, ACP, etc.), Abaqus CAE, "
     }
   ],
   "racing": [
@@ -58,9 +62,6 @@
         "Add P control, then I control.",
         "Apply a load and run 5 trials."
       ],
-      "errors": "Encoder resolution limits accuracy at low speed.",
-      "conclusion": "The integral term removed most of the steady-state offset.",
-      "next": "Reduce overshoot and test other targets.",
       "results_label": "Mean speed (rpm), target 120",
       "results": [
         {
@@ -76,6 +77,9 @@
           "value": 118
         }
       ],
+      "errors": "Encoder resolution limits accuracy at low speed.",
+      "conclusion": "The integral term removed most of the steady-state offset.",
+      "next": "Reduce overshoot and test other targets.",
       "log": [
         {
           "date": "20 Dec",
@@ -105,9 +109,6 @@
         "Load in equal increments.",
         "Record deflection while loading and unloading."
       ],
-      "errors": "Clamp compliance and thickness measurement; thickness is cubed in I.",
-      "conclusion": "Response was close to linear.",
-      "next": "Repeat with steel and add uncertainty bars.",
       "results_label": "Tip deflection (mm)",
       "results": [
         {
@@ -123,6 +124,9 @@
           "value": 3.4
         }
       ],
+      "errors": "Clamp compliance and thickness measurement; thickness is cubed in I.",
+      "conclusion": "Response was close to linear.",
+      "next": "Repeat with steel and add uncertainty bars.",
       "log": [
         {
           "date": "18 Oct",
